@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Corporate Architecture & Operations</title>
+    <!-- Inter & JetBrains Mono for industrial precision and executive readability -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #ffffff;         /* Pure Corporate White */
+            --bg-surface: #f8f9fa;       /* Precision Gray Control Surface */
+            --text-main: #0b0f19;        /* Deep Executive Navy/Black */
+            --text-muted: #64748b;       /* Slate Operational Gray */
+            --accent-blue: #0252e8;      /* High-Velocity Institutional Blue */
+            --line-color: #e2e8f0;       /* Fine Technical Rule Line */
+            --radius-sm: 4px;            /* Sharp, disciplined corners */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Technical Operational Header Bar */
+        header {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .brand-block {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border: 1px solid var(--line-color);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        /* Executive Grid Layout Ribbon Navigation */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-main);
+        }
+
+        nav a.active::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-blue);
+        }
+
+        /* Main Industrial Blueprint Workspace */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        /* Left Column: Communications Hub & Meta Info */
+        .contact-info-column {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .ticker-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            background-color: rgba(2, 82, 232, 0.05);
+            padding: 0.4rem 0.8rem;
+            align-self: flex-start;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+        }
+
+        .executive-summary {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            font-weight: 400;
+            max-width: 500px;
+        }
+
+        /* Corporate Details Sub-Grid */
+        .directory-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            border-top: 1px solid var(--line-color);
+            padding-top: 2rem;
+            margin-top: 1rem;
+        }
+
+        .directory-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .directory-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .directory-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Right Column: High-Performance Intake Form Workspace */
+        .intake-form-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--line-color);
+            padding: 3rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .panel-header {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--line-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--line-color);
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(2, 82, 232, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Institutional Execution Button */
+        button[type="submit"] {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            border: 1px solid var(--accent-blue);
+            width: 100%;
+            padding: 1.1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 0.5rem;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0143be;
+            border-color: #0143be;
+        }
+
+        /* Layout Responsive Adaptation Rules */
+        @media (max-width: 1024px) {
+            header { padding: 2rem; }
+            main {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+                gap: 4rem;
+            }
+            h1 { font-size: 2.8rem; }
+            .intake-form-panel { padding: 2rem; }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+            nav {
+                width: 100%;
+                justify-content: space-between;
+                gap: 1rem;
+            }
+            nav a { font-size: 0.8rem; }
+            main { padding: 2rem 1rem; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-block">
+            <div class="logo">ATELIER CORE</div>
+            <div class="system-status">
+                <div class="pulse-dot"></div>
+                <span>Systems Active</span>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="business.html">My Business</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Left Side: Professional Positioning & Meta Identifiers -->
+        <div class="contact-info-column">
+            <span class="ticker-badge">INTAKE MODULE PROTOCOL</span>
+            <h1>Initiate engagement.</h1>
+            <p class="executive-summary">
+                Submit strategic requirements or project briefs below. The operational clearing desk processes high-priority inquiries within 24 business hours.
+            </p>
+            
+            <div class="directory-grid">
+                <div class="directory-card">
+                    <span class="directory-label">Direct Communications</span>
+                    <span class="directory-value">ops@ateliercore.com</span>
+                </div>
+                <div class="directory-card">
+                    <span class="directory-label">Secure Location Routing</span>
+                    <span class="directory-value">Global / Remote Operations</span>
+                </div>
+                <div class="directory-card">
+                    <span class="directory-label">Response Window Guarantee</span>
+                    <span class="directory-value">&lt; 24 Hours (SLA Validated)</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side: Validated Data Intake Panel -->
+        <div class="intake-form-panel">
+            <div class="panel-header">Secure Engagement Portal</div>
+            
+            <form action="sample-page-handler.html" method="GET">
+                <div class="form-group">
+                    <label for="name">Corporate Identity / Name</label>
+                    <input type="text" id="name" name="fullname" placeholder="John Doe" autocomplete="off" required />
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Institutional Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="j.doe@enterprise.com" autocomplete="off" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="classification">Inquiry Classification</label>
+                    <style>
+                        /* Styling native option selectors clean */
+                        select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-position: right 1rem center; background-size: 10px; }
+                    </style>
+                    <select id="classification" name="classification" required>
+                        <option value="" disabled selected>Select an operational track...</option>
+                        <option value="consulting">Enterprise Strategy Consulting</option>
+                        <option value="digital">Digital Ecosystem Infrastructure</option>
+                        <option value="partnership">Venture / Core Partnership</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Operational Scope / Requirements</label>
+                    <textarea id="message" name="message" placeholder="Provide a high-level summary of your structural requirements, target timeline, or scope boundaries..." required></textarea>
+                </div>
+                
+                <button type="submit">Transmit Requirements</button>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

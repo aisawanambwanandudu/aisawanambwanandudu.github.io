@@ -1,0 +1,342 @@
+/* ==========================================================================
+   ATELIER CORE - DESIGN SYSTEM ARCHITECTURE
+   ========================================================================== */
+
+:root {
+    --bg-color: #ffffff;          /* Pure Corporate White */
+    --bg-surface: #f8f9fa;        /* Precision Gray Control Surface */
+    --text-main: #0b0f19;         /* Deep Executive Navy/Black */
+    --text-muted: #64748b;        /* Slate Operational Gray */
+    --accent-blue: #0252e8;       /* High-Velocity Institutional Blue */
+    --line-color: #e2e8f0;        /* Fine Technical Rule Line */
+    --radius-sm: 4px;             /* Sharp, disciplined corners */
+}
+
+/* ==========================================================================
+   CORE RESET & BASE TOKENS
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   NAVIGATION & PATTERN HEADER
+   ========================================================================== */
+
+header {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line-color);
+}
+
+.brand-block {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--line-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulse 2s infinite;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+nav a:hover, 
+nav a.active {
+    color: var(--text-main);
+}
+
+nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-blue);
+}
+
+/* ==========================================================================
+   WORKSPACE GRID LAYOUT
+   ========================================================================== */
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 6rem;
+    align-items: start;
+}
+
+/* --- Left Column: Positioning & Directory Meta --- */
+.contact-info-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.ticker-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent-blue);
+    background-color: rgba(2, 82, 232, 0.05);
+    padding: 0.4rem 0.8rem;
+    align-self: flex-start;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--text-main);
+}
+
+.executive-summary {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    font-weight: 400;
+    max-width: 500px;
+}
+
+.directory-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    border-top: 1px solid var(--line-color);
+    padding-top: 2rem;
+    margin-top: 1rem;
+}
+
+.directory-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.directory-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.directory-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   INTAKE CONTROL PANEL (FORM & FIELDS)
+   ========================================================================== */
+
+.intake-form-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--line-color);
+    padding: 3rem;
+    border-radius: var(--radius-sm);
+}
+
+.panel-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--line-color);
+    padding-bottom: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line-color);
+    background-color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+}
+
+input:focus, 
+select:focus, 
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(2, 82, 232, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Clean, optimized style rule override for native option selector arrows */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-size: 10px;
+    background-repeat: no-repeat;
+}
+
+button[type="submit"] {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    border: 1px solid var(--accent-blue);
+    width: 100%;
+    padding: 1.1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 0.5rem;
+}
+
+button[type="submit"]:hover {
+    background-color: #0143be;
+    border-color: #0143be;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT ENGINE & ANIMATION
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    header { 
+        padding: 2rem; 
+    }
+    main {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+        gap: 4rem;
+    }
+    h1 { 
+        font-size: 2.8rem; 
+    }
+    .intake-form-panel { 
+        padding: 2rem; 
+    }
+}
+
+@media (max-width: 640px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+    nav a { 
+        font-size: 0.8rem; 
+    }
+    main { 
+        padding: 2rem 1rem; 
+    }
+}
+
+@keyframes pulse {
+    0% { 
+        transform: scale(0.95); 
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); 
+    }
+    70% { 
+        transform: scale(1); 
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); 
+    }
+    100% { 
+        transform: scale(0.95); 
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); 
+    }
+}

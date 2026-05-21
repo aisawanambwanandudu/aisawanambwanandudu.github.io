@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Aisa N Poultry</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for clean, large visual icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">AN</div>
+    <h1>Aisa N Poultry</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="business.html">My Business</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+    <!-- Intro Card -->
+    <section class="card text-center">
+        <h2>Our Farm Gallery</h2>
+        <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+            Take a visual tour of Aisa N Poultry. Below you can view large, detailed images of our high-quality feed setups, healthy flocks, and daily operations.
+        </p>
+    </section>
+
+    <!-- Upgraded High-Visibility Gallery Grid -->
+    <div class="gallery-grid">
+        
+        <!-- Image 1 -->
+        <div class="gallery-item" onclick="openLightbox(this)" role="button" aria-label="View large version of Fresh Farm Eggs">
+            <img src="ban.png" alt="Fresh organic farm eggs stacked cleanly and ready for distribution">
+            <div class="gallery-overlay">
+                <span><i class="fa-solid fa-magnifying-glass-plus"></i> Click to Zoom</span>
+                <p class="caption">Fresh Farm Eggs</p>
+            </div>
+        </div>
+
+        <!-- Image 2 -->
+        <div class="gallery-item" onclick="openLightbox(this)" role="button" aria-label="View large version of Our Healthy Flock">
+            <img src="image work.jpg" alt="Healthy white free-range poultry flock inside a bright, clean barn environment">
+            <div class="gallery-overlay">
+                <span><i class="fa-solid fa-magnifying-glass-plus"></i> Click to Zoom</span>
+                <p class="caption">Our Healthy Flock</p>
+            </div>
+        </div>
+
+        <!-- Image 3 -->
+        <div class="gallery-item" onclick="openLightbox(this)" role="button" aria-label="View large version of Feeding Operations">
+            <img src="baa.png" alt="Modern automated sustainable poultry feeding troughs filled with grains">
+            <div class="gallery-overlay">
+                <span><i class="fa-solid fa-magnifying-glass-plus"></i> Click to Zoom</span>
+                <p class="caption">Feeding Operations</p>
+            </div>
+        </div>
+
+        <!-- Image 4 -->
+        <div class="gallery-item" onclick="openLightbox(this)" role="button" aria-label="View large version of Farm Infrastructure">
+            <img src="farm-view.jpg" alt="Wide view of the clean, well-ventilated housing buildings of Aisa N Poultry farm">
+            <div class="gallery-overlay">
+                <span><i class="fa-solid fa-magnifying-glass-plus"></i> Click to Zoom</span>
+                <p class="caption">Farm Infrastructure</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Call to Action Section -->
+    <div class="card text-center">
+        <h3>Want to learn more about our farming practices?</h3>
+        <p>Discover the processes we use behind the scenes to keep our operations clean and premium.</p>
+        <a href="business.html" class="btn-primary" style="font-size: 1.1rem; padding: 14px 28px;">
+            Learn About Our Business <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</div>
+
+<!-- Full-Screen High-Contrast Pop-up (Lightbox) -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" title="Image Viewer">
+    <span class="close-btn" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="" alt="Enlarged view">
+    <p id="lightbox-caption"></p>
+</div>
+
+<!-- JavaScript Engine for Image Popups -->
+<script>
+    function openLightbox(element) {
+        const img = element.querySelector('img');
+        const captionText = element.querySelector('.caption').innerText;
+        
+        // Transfer image source, description, and text to the popup
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox-img').alt = img.alt;
+        document.getElementById('lightbox-caption').innerText = captionText;
+        
+        // Display the lightbox view
+        document.getElementById('lightbox').classList.add('show');
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('show');
+    }
+</script>
+
+<footer>
+    <p>&copy; 2026 Aisa N Poultry. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
